@@ -200,4 +200,4 @@ See [LICENSE](LICENSE) for details.
 
 [Repository](https://github.com/HayaraLV/DAR) · [Issues](https://github.com/HayaraLV/DAR/issues) · [Discussions](https://github.com/HayaraLV/DAR/discussions)
 
-<sub>DAR is provided "as is", without warranties of any kind. The developers are not responsible for hardware damage, data loss, device instability, or other issues resulting from the use of DAR, its components, or third-party models. Users are responsible for ensuring their devices meet the required hardware and software specifications.</sub>
+<sub>DAR is provided "as is", without warranties of any kind. Users are responsible for ensuring their devices meet the requirements of the software and any third-party models they choose to run. The developers are not liable for issues arising from unsupported configurations, misuse, or third-party components.</sub>
