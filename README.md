@@ -47,118 +47,98 @@
 
 ---
 
-## ✦ Overview
+## 🧬 Overview
 
 DAR is built around three main layers:
 
 | Layer | Responsibility |
 |:--|:--|
-| Mobile Runtime | Hosts models, agents and persistent state |
-| Agent Engine | Handles reasoning, planning and tool orchestration |
-| Desktop Clients | Execute authorized operations on connected computers |
+| 📱 Mobile Runtime | Hosts models, agents and persistent state |
+| 🧠 Agent Engine | Handles reasoning, planning and tool orchestration |
+| 💻 Desktop Clients | Execute authorized operations on connected computers |
 
 The mobile device remains the central intelligence and orchestration layer. Connected computers act as execution environments.
 
-## ✦ Core Architecture
+## ⚙️ Core Architecture
 
-### 1. Model Runtime
+### 🧠 01 — Model Runtime
 
 The model runtime manages local inference.
 
-Its responsibilities include:
+- 📦 Loading and unloading models.
+- 🔀 Model selection and configuration.
+- 🔌 Inference backend integration.
+- 🎛️ Generation settings.
+- 📊 Runtime and resource monitoring.
+- 🧩 Context management.
 
-- Loading and unloading models.
-- Model selection and configuration.
-- Inference backend integration.
-- Generation settings.
-- Runtime status and resource monitoring.
-- Context management.
+### 🤖 02 — Agent Runtime
 
-DAR aims to support multiple inference engines instead of depending on a single implementation.
+An agent is more than a system prompt.
 
-### 2. Agent Runtime
+It is a portable component defining how an AI system behaves and interacts with its environment.
 
-An agent is not simply a system prompt.
+- 🪪 Metadata and identity.
+- 📝 Instructions and behavioral configuration.
+- 🛠️ Tool requirements.
+- 🔗 Model compatibility.
+- 📚 Runtime dependencies.
+- 🧠 Memory configuration.
 
-It is a portable, configurable component that defines how an AI system behaves and interacts with its environment.
+### 🧠 03 — Memory Engine
 
-An agent may contain:
+Persistent memory across sessions.
 
-- Metadata and identity.
-- Instructions and behavioral configuration.
-- Tool requirements.
-- Model compatibility information.
-- Runtime dependencies.
-- Memory configuration.
+- 💾 Persistent facts and context.
+- 📁 Project-specific information.
+- 📜 Task history.
+- 🔎 Searchable memory.
+- 🧩 Context retrieval.
+- 🔐 Independent agent memory.
 
-Users bring their own agents and decide how they operate.
-
-### 3. Memory Engine
-
-DAR is designed to provide persistent memory across sessions.
-
-Planned capabilities:
-
-- Persistent facts and context.
-- Project-specific information.
-- Task history.
-- Searchable memory.
-- Context retrieval.
-- Independent agent memory.
-
-### 4. Task Engine
+### ⚡ 04 — Task Engine
 
 Tasks should survive interruptions whenever possible.
 
-The task engine is intended to provide:
+- 🚀 Task creation and tracking.
+- 💾 Execution state persistence.
+- 📈 Progress reporting.
+- 🛡️ Failure handling.
+- 🔄 Recovery after reconnection.
+- 📜 Task history.
 
-- Task creation and tracking.
-- Execution state persistence.
-- Progress reporting.
-- Failure handling.
-- Recovery after reconnection.
-- Task history.
-
-## ✦ Desktop Execution
+## 🌐 Desktop Execution
 
 DAR clients connect to the mobile runtime through the local network.
 
-They expose explicitly authorized tools to agents.
-
-| Capability | Description |
+| 🛠️ Capability | Description |
 |:--|:--|
-| Filesystem | Read and write permitted files |
-| Terminal | Execute approved commands |
-| Projects | Work inside selected project directories |
-| System | Retrieve selected system information |
-| Browser | Integrate browser automation tools |
+| 📂 Filesystem | Read and write permitted files |
+| ⌨️ Terminal | Execute approved commands |
+| 🗂️ Projects | Work inside selected directories |
+| 🖥️ System | Retrieve selected system information |
+| 🌍 Browser | Integrate browser automation tools |
 
 Desktop clients do not need to host an AI model.
 
-The model and agent orchestration remain on the mobile device.
-
-## ✦ HTTP API
+## 🔌 HTTP API
 
 The API is a fundamental part of DAR, not an optional add-on.
 
-It is intended to expose runtime functionality to external clients and applications.
-
-Planned endpoint groups:
-
 | Endpoint | Description |
 |:--|:--|
-| `/health` | Runtime health and status |
-| `/models` | Model management |
-| `/agents` | Agent management |
-| `/chat` | Agent interaction |
-| `/sessions` | Session operations |
-| `/memory` | Memory operations |
-| `/tasks` | Task management |
-| `/tools` | Tool registration and execution |
-| `/events` | Runtime events |
-| `/auth` | Client authentication |
+| `/health` | ❤️ Runtime health and status |
+| `/models` | 🧠 Model management |
+| `/agents` | 🤖 Agent management |
+| `/chat` | 💬 Agent interaction |
+| `/sessions` | 📚 Session operations |
+| `/memory` | 🧩 Memory operations |
+| `/tasks` | ⚡ Task management |
+| `/tools` | 🛠️ Tool registration and execution |
+| `/events` | 📡 Runtime events |
+| `/auth` | 🔐 Client authentication |
 
-Planned communication capabilities:
+### 📡 Communication
 
 - REST API.
 - Streaming responses.
@@ -168,36 +148,30 @@ Planned communication capabilities:
 - API versioning.
 - OpenAPI documentation.
 
-These interfaces are part of the planned architecture and are not yet claimed as implemented.
-
-## ✦ Security Model
+## 🔐 Security Model
 
 DAR is designed around explicit user authorization.
 
-Security principles:
+- 🪪 Authenticated desktop clients.
+- 📂 Explicit filesystem permissions.
+- ✍️ Separate read, write, delete and execute permissions.
+- 📍 Configurable working directories.
+- ⚠️ Confirmation for sensitive operations.
+- 🛡️ Execution restrictions.
+- 📋 Activity logging.
 
-- Authenticated desktop clients.
-- Explicit filesystem permissions.
-- Separate read, write, delete and execute permissions.
-- Configurable working directories.
-- Confirmation for sensitive operations.
-- Execution restrictions.
-- Activity logging.
+## 🏠 Local-First Principles
 
-No unrestricted filesystem or command access should be granted by default.
+| Principle | Meaning |
+|:--|:--|
+| 👑 Ownership | Users control their models, agents and data |
+| 🏠 Local execution | Cloud infrastructure is not mandatory |
+| 🧩 Extensibility | Agents and tools should be replaceable |
+| 🔗 Interoperability | External applications integrate through the API |
+| 🔍 Transparency | Permissions and execution remain understandable |
+| 🌍 Portability | Support for different devices and operating systems |
 
-## ✦ Local-First Principles
-
-DAR follows several core principles:
-
-1. **Ownership** — users control their models, agents and data.
-2. **Local execution** — cloud infrastructure is not mandatory.
-3. **Extensibility** — agents and tools should be replaceable.
-4. **Interoperability** — external applications can integrate through the API.
-5. **Transparency** — security permissions and execution should be understandable.
-6. **Portability** — the architecture should support different devices and operating systems.
-
-## ✦ Platform Limitations
+## 📱 Platform Limitations
 
 DAR targets iOS and iPadOS as its primary runtime platforms.
 
@@ -207,10 +181,9 @@ Uninterrupted 24/7 execution cannot be guaranteed.
 
 DAR must account for interruptions through persistent state, task recovery and reconnection mechanisms.
 
-## ✦ Roadmap
+## 🗺️ Roadmap
 
-### Foundation
-
+### 🏗️ Foundation
 - [ ] Core iOS/iPadOS application
 - [ ] Local inference integration
 - [ ] Model Manager
@@ -218,16 +191,14 @@ DAR must account for interruptions through persistent state, task recovery and r
 - [ ] Agent Manager
 - [ ] Agent Runtime
 
-### Runtime Infrastructure
-
+### ⚙️ Runtime Infrastructure
 - [ ] Persistent memory
 - [ ] Session management
 - [ ] Task engine
 - [ ] State persistence
 - [ ] Interruption recovery
 
-### Connectivity
-
+### 🌐 Connectivity
 - [ ] HTTP server
 - [ ] REST API
 - [ ] WebSocket streaming
@@ -236,27 +207,22 @@ DAR must account for interruptions through persistent state, task recovery and r
 - [ ] macOS client
 - [ ] Linux client
 
-### Ecosystem
-
+### 🚀 Ecosystem
 - [ ] Tool integrations
 - [ ] Agent compatibility system
 - [ ] API documentation
 - [ ] Developer documentation
 - [ ] DAR PARTY!
 
-> Roadmap items represent development goals, not completed features or guaranteed release dates.
-
-## ✦ Contributing
+## 🤝 Contributing
 
 DAR is an open-source project.
 
 Contributions, bug reports, ideas and architectural discussions are welcome.
 
-Before submitting major changes, please open an issue to discuss the proposed implementation.
-
 Third-party dependencies must retain their original licenses and required attribution.
 
-## ✦ License
+## 📜 License
 
 DAR is distributed under the Apache License 2.0.
 
@@ -264,10 +230,12 @@ See [LICENSE](LICENSE) for details.
 
 ---
 
-## ✦ DAR
+<div align="center">
+
+### ⚡ DAR — Dope AI Runtime
 
 **Run your agents. Own your runtime.**
 
-[Repository](https://github.com/HayaraLV/DAR) · [Issues](https://github.com/HayaraLV/DAR/issues) · [Discussions](https://github.com/HayaraLV/DAR/discussions)
+[📦 Repository](https://github.com/HayaraLV/DAR) · [🐛 Issues](https://github.com/HayaraLV/DAR/issues) · [💬 Discussions](https://github.com/HayaraLV/DAR/discussions)
 
----
+</div>
