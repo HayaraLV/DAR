@@ -1,211 +1,136 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=240&text=DAR&fontSize=100&fontColor=ffffff&color=0:09090f,50:312e81,100:6366f1&stroke=6366f1&animation=fadeIn&desc=Dope%20AI%20Runtime&descSize=22&descAlignY=68" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=venom&height=280&text=DAR&fontSize=110&fontColor=ffffff&color=0:050510,25:171044,55:3730a3,80:4f46e5,100:818cf8&stroke=818cf8&animation=fadeIn&desc=DOPE%20AI%20RUNTIME&descSize=20&descColor=c7d2fe&descAlignY=68" width="100%"/>
 
-<h1>DAR — Dope AI Runtime</h1>
+<br/>
 
-<h3>Your models. Your agents. Your runtime.</h3>
+<h1>DAR</h1>
+
+<h3>DOPE AI RUNTIME</h3>
 
 <p>
-
-  <img src="https://img.shields.io/badge/License-Apache%202.0-6366f1?style=flat-square" />
-
-  <img src="https://img.shields.io/badge/Platform-iOS%20%7C%20iPadOS-111827?style=flat-square" />
-
-  <img src="https://img.shields.io/badge/Status-Early%20Development-orange?style=flat-square" />
-
+  <strong>Your AI. Your Agents. Your Infrastructure.</strong>
 </p>
 
-<p><strong>A local-first AI agent runtime built around mobile devices.</strong></p>
+<p>
+  A local-first autonomous AI runtime.<br/>
+  Hosted on mobile. Extended by your computers.
+</p>
+
+<br/>
+
+<a href="https://github.com/HayaraLV/DAR">
+  <img src="https://img.shields.io/badge/EXPLORE-DAR-6366f1?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
+<a href="LICENSE">
+  <img src="https://img.shields.io/badge/LICENSE-APACHE%202.0-8b5cf6?style=for-the-badge"/>
+</a>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/PLATFORM-iOS%20%7C%20iPadOS-111827?style=flat-square"/>
+<img src="https://img.shields.io/badge/ARCHITECTURE-LOCAL--FIRST-312e81?style=flat-square"/>
+<img src="https://img.shields.io/badge/STATUS-EARLY%20DEVELOPMENT-orange?style=flat-square"/>
+<img src="https://img.shields.io/badge/CLOUD-NOT%20REQUIRED-4338ca?style=flat-square"/>
+
+<br/><br/>
 
 </div>
-
----
-
-## ✦ What is DAR?
-
-DAR (Dope AI Runtime) is an open-source platform designed to run AI agents locally on iPhone and iPad.
-
-Your mobile device hosts the AI model and agent runtime. Other computers connect over your local network and provide additional capabilities, such as filesystem access, project management and controlled command execution.
-
-DAR is designed to give users control over their models, agents, data and infrastructure.
-
----
-
-## ✦ Architecture
-
-```mermaid
-
-flowchart TB
-
-    subgraph MOBILE["DAR — iPhone / iPad"]
-
-        UI["DAR App"]
-
-        MODEL["Local Model Runtime"]
-
-        AGENT["Agent Runtime"]
-
-        MEMORY["Persistent Memory"]
-
-        API["HTTP / WebSocket API"]
-
-        UI --> AGENT
-
-        AGENT <--> MODEL
-
-        AGENT <--> MEMORY
-
-        AGENT <--> API
-
-    end
-
-    subgraph COMPUTERS["Connected Computers"]
-
-        PC1["Windows Client"]
-
-        PC2["macOS Client"]
-
-        PC3["Linux Client"]
-
-    end
-
-    API <--> PC1
-
-    API <--> PC2
-
-    API <--> PC3
-## ✦ Core features
-
-| Component | Purpose |
-|:--|:--|
-| Model Manager | Import and manage local AI models |
-| Agent Manager | Install and configure agents |
-| Agent Runtime | Execute autonomous agent workflows |
-| Memory Engine | Preserve context and information |
-| Session Manager | Manage conversations and sessions |
-| Task Engine | Track and recover tasks |
-| HTTP API | Connect external devices and applications |
-| Desktop Client | Provide controlled computer tools |
-
----
-
-## ✦ How it works
-
-1. Launch DAR on your iPhone or iPad.
-2. Load a compatible local AI model.
-3. Import your own agent.
-4. Start the DAR server.
-5. Connect another computer over LAN.
-6. Give the agent a task.
-7. The agent plans and requests tools from the connected computer.
-8. The computer executes authorized operations and returns results.
-
----
-
-## ✦ API
-
-DAR is designed around an API-first architecture.
-
-Planned endpoint groups:
-
-| Endpoint | Purpose |
-|:--|:--|
-| `/health` | Runtime status |
-| `/models` | Model management |
-| `/agents` | Agent management |
-| `/chat` | Agent interaction |
-| `/sessions` | Session management |
-| `/memory` | Persistent memory |
-| `/tasks` | Task management |
-| `/tools` | Connected tools |
-| `/events` | Runtime events |
-| `/auth` | Authentication |
-
-Streaming, WebSocket communication, reconnection and task recovery are part of the planned API design.
-
----
-
-## ✦ Local-first philosophy
-
-- No mandatory cloud services.
-- No required subscriptions.
-- No mandatory paid API keys.
-- Local model execution.
-- User-controlled data.
-- Open-source components.
-- Network access controlled by the user.
-
----
-## ✦ Security
-
-DAR is designed with explicit permissions and controlled execution.
-
-- Client authentication.
-- Filesystem access restrictions.
-- Separate read, write, delete and execute permissions.
-- Confirmation for sensitive operations.
-- Configurable working directories.
-- Activity logging.
-
-Unrestricted computer access is not enabled by default.
-
----
-
-## ✦ Roadmap
-
-- [ ] Core iOS/iPadOS application
-- [ ] Local model integration
-- [ ] Agent package format
-- [ ] Agent Manager
-- [ ] Persistent memory
-- [ ] Session management
-- [ ] Task engine
-- [ ] HTTP API
-- [ ] WebSocket streaming
-- [ ] Windows desktop client
-- [ ] macOS desktop client
-- [ ] Linux desktop client
-- [ ] Permission management
-- [ ] API documentation
-- [ ] DAR PARTY! — future distributed runtime
-
-> Roadmap items describe development goals, not completed features.
-
----
-
-## ✦ Important limitations
-
-iOS and iPadOS can suspend applications and restrict background execution. DAR cannot guarantee uninterrupted 24/7 operation on mobile devices.
-
-The runtime must support interruption recovery, state persistence and reconnection.
-
----
-
-## ✦ Contributing
-
-Contributions, ideas and bug reports are welcome.
-
-Please open an issue before submitting major architectural changes.
-
-Third-party components must retain their original licenses and attribution.
-
----
-
-## ✦ License
-
-DAR is licensed under the [Apache License 2.0](LICENSE).
 
 ---
 
 <div align="center">
 
-### DAR — Dope AI Runtime
+### THE RUNTIME IS YOURS.
 
-**Run your agents. Own your runtime.**
-
-[GitHub](https://github.com/HayaraLV/DAR) · [Issues](https://github.com/HayaraLV/DAR/issues)
-
-<sub>Built for local AI. Designed for freedom.</sub>
+**No mandatory cloud. No locked ecosystem. No dependency on proprietary AI platforms.**
 
 </div>
+
+## ✦ What is DAR?
+
+**DAR (Dope AI Runtime)** is an open-source platform for running autonomous AI agents using locally hosted models.
+
+DAR turns an iPhone or iPad into the central runtime of an AI environment.
+
+Your mobile device runs the model, manages agents, maintains persistent memory and orchestrates tasks. Other computers connect over your local network and expose their capabilities to the runtime.
+
+The result is a distributed-by-design architecture with a mobile AI core and connected desktop execution environments.
+
+### The idea
+
+| Traditional AI setup | DAR |
+|:--|:--|
+| Cloud-hosted intelligence | Local model execution |
+| Platform-controlled agents | User-installed agents |
+| External infrastructure | User-owned runtime |
+| Limited device integration | Connected computer tools |
+| Provider-dependent workflows | Open API and extensibility |
+
+---
+
+## ✦ Architecture
+
+<div align="center">
+
+**ONE MOBILE CORE. MULTIPLE CONNECTED MACHINES.**
+
+</div>
+
+```mermaid
+flowchart TB
+    subgraph DAR["DAR CORE — iPhone / iPad"]
+        APP["DAR Application"]
+        MM["Model Manager"]
+        MODEL["Local AI Model"]
+        AM["Agent Manager"]
+        AR["Agent Runtime"]
+        MEM[("Persistent Memory")]
+        TASK["Task & Session Engine"]
+        API["HTTP / WebSocket API"]
+
+        APP --> MM
+        MM --> MODEL
+        APP --> AM
+        AM --> AR
+        AR <--> MODEL
+        AR <--> MEM
+        AR <--> TASK
+        AR <--> API
+    end
+
+    subgraph LAN["LOCAL NETWORK"]
+        PC1["Windows Client"]
+        PC2["macOS Client"]
+        PC3["Linux Client"]
+    end
+
+    API <--> PC1
+    API <--> PC2
+    API <--> PC3
+
+    PC1 --> TOOLS1["Filesystem / Terminal / Projects"]
+    PC2 --> TOOLS2["Filesystem / Terminal / Projects"]
+    PC3 --> TOOLS3["Filesystem / Terminal / Projects"]
+### Runtime flow
+
+1. Load a local model on your mobile device.
+2. Import an agent into DAR.
+3. Configure its model, instructions and available tools.
+4. Start the local DAR server.
+5. Connect desktop clients over LAN.
+6. Submit a task.
+7. The agent reasons and requests authorized operations.
+8. Connected computers execute those operations.
+9. Results return to the agent.
+10. Memory and task state are preserved.
+
+---
+
+<div align="center">
+
+  <sub>DESIGNED FOR LOCAL AI. BUILT FOR USER CONTROL.</sub>
+
+</div>
+
+---
