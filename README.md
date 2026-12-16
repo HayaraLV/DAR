@@ -44,6 +44,7 @@
 ### THE RUNTIME IS YOURS.
 
 **No mandatory cloud. No locked ecosystem. No dependency on proprietary AI platforms.**
+<div>
 
 ## 🧬 Overview
 
