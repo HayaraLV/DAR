@@ -199,3 +199,5 @@ See [LICENSE](LICENSE) for details.
 **Run your agents. Own your runtime.**
 
 [Repository](https://github.com/HayaraLV/DAR) · [Issues](https://github.com/HayaraLV/DAR/issues) · [Discussions](https://github.com/HayaraLV/DAR/discussions)
+
+<sub>DAR is provided "as is", without warranties of any kind. The developers are not responsible for hardware damage, data loss, device instability, or other issues resulting from the use of DAR, its components, or third-party models. Users are responsible for ensuring their devices meet the required hardware and software specifications.</sub>
